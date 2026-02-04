@@ -1,24 +1,21 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { AuthProvider } from "@/context/AuthContext"
+import { LoaderProvider } from "@/context/LoaderContext"
+import { SafeAreaProvider } from "react-native-safe-area-context"
+import { Slot } from "expo-router"
+import { GlobalLoader } from "@/components/common/GlobalLoader"
+import { DevSignature } from "@/components/layout/DevSignature"
+import "../global.css"
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <SafeAreaProvider>
+      <LoaderProvider>
+        <AuthProvider>
+          <Slot />
+          <DevSignature />
+          <GlobalLoader />
+        </AuthProvider>
+      </LoaderProvider>
+    </SafeAreaProvider>
+  )
 }
